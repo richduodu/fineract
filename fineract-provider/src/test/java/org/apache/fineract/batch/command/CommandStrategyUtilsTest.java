@@ -59,6 +59,17 @@ class CommandStrategyUtilsTest {
     }
 
     @Test
+    public void testRelativeUrlWithoutVersionRemovesVersionForRootResource() {
+        // given
+        BatchRequest request = new BatchRequest();
+        request.setRelativeUrl("v1/");
+        // when
+        String result = CommandStrategyUtils.relativeUrlWithoutVersion(request);
+        // then
+        assertThat(result).isEmpty();
+    }
+
+    @Test
     public void testRelativeUrlWithoutVersionRemovesV1WhenQueryParamsPresent() {
         // given
         BatchRequest request = new BatchRequest();
@@ -78,6 +89,17 @@ class CommandStrategyUtilsTest {
         String result = CommandStrategyUtils.relativeUrlWithoutVersion(request);
         // then
         assertThat(result).isEqualTo("clients/123");
+    }
+
+    @Test
+    public void testRelativeUrlWithoutVersionDoesNotRemoveUnsupportedVersion() {
+        // given
+        BatchRequest request = new BatchRequest();
+        request.setRelativeUrl("v0/clients/123");
+        // when
+        String result = CommandStrategyUtils.relativeUrlWithoutVersion(request);
+        // then
+        assertThat(result).isEqualTo("v0/clients/123");
     }
 
     @Test
